@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ทำเนียบรุ่น — Alamni EEF Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/roster.css" />
+</head>
+<body>
+<div class="bg-field"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="eef-logo.png">Alamni EEF Family</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+      <li class="nav-item-drop">
+        <a href="roster.html" class="nav-link nav-drop-trigger active">ทำเนียบรุ่น <span class="chev"></span></a>
+        <div class="dropdown">
+          <a href="batch.html?batch=1">นักศึกษาทุนรุ่น 1</a>
+          <a href="batch.html?batch=2">นักศึกษาทุนรุ่น 2</a>
+          <a href="batch.html?batch=3">นักศึกษาทุนรุ่น 3</a>
+          <a href="batch.html?batch=4">นักศึกษาทุนรุ่น 4</a>
+          <a href="batch.html?batch=5">นักศึกษาทุนรุ่น 5</a>
+          <a href="batch.html?batch=6">นักศึกษาทุนรุ่น 6</a>
+          <a href="batch.html?batch=7">นักศึกษาทุนรุ่น 7</a>
+          <a href="batch.html?batch=8">นักศึกษาทุนรุ่น 8</a>
+        </div>
+      </li>
+      <li><a href="index.html#contact" class="nav-link">ติดต่อเรา</a></li>
+      <li><a href="login.html" class="nav-link">เข้าสู่ระบบ</a></li>
+      <li class="nav-cta"><a href="register.html" class="btn btn-primary">+ ลงทะเบียน</a></li>
+    </ul>
+    <button class="burger" aria-label="เมนู">☰</span></button>
+  </div>
+</nav>
+
+<header class="page-hero wrap">
+  <span class="eyebrow reveal">ทำเนียบรุ่น</span>
+  <h1 class="section-title reveal">รวมทุกรุ่น นักศึกษาทุนพระกนิษฐาฯ</h1>
+  <p class="section-sub reveal">กดที่การ์ดของแต่ละรุ่น เพื่อดูรายชื่อสมาชิกทั้งหมดในรุ่นนั้น</p>
+</header>
+
+<section class="wrap batch-grid-section">
+  <div class="batch-grid" id="batch-grid"></div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div>
+      <h4>Alamni EEF Family</h4>
+      <p>เว็บทำเนียบรุ่นสำหรับพี่น้องนักศึกษาทุนพระกนิษฐาสัมมาชีพ
+      รุ่น 1–8 จัดทำขึ้นเพื่อเชื่อมโยงและรักษาความสัมพันธ์ของครอบครัวนักศึกษาทุนไว้ในระยะยาว</p>
+    </div>
+    <div>
+      <h4>เมนูลัด</h4>
+      <ul>
+        <li><a class="contact-link" href="roster.html">ทำเนียบรุ่น</a></li>
+        <li><a class="contact-link" href="register.html">ลงทะเบียน</a></li>
+        <li><a class="contact-link" href="index.html">หน้าหลัก</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อผู้จัดทำเว็บไซต์</h4>
+      <p>ผู้พัฒนา: <span class="dev-name">PP</span></p>
+      <div class="footer-icon-row">
+        <a class="footer-icon contact-link" href="dev-alams9@outlook.com">✉ dev-alamni@outlook.com</a>
+        <a class="footer-icon contact-link" href="#">💬 Line ID: @alamnieef</a>
+        <a class="footer-icon contact-link" href="#">📷 IG: alamni.eef</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Alamni EEF Family — ทำเนียบรุ่นนักศึกษาทุน</span>
+    <span>จัดทำขึ้นเพื่อครอบครัวทุนรุ่น 1–8</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/roster.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "alams9-eef-family",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alams 9 EEF Family - ทำเนียบรุ่นนักศึกษาทุน (Full Stack: Express + PostgreSQL/Supabase)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "multer": "^2.0.0",
+    "nodemailer": "^6.9.14",
+    "pg": "^8.12.0"
+  }
+}

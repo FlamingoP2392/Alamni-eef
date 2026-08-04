@@ -1,0 +1,86 @@
+.form-section { padding: 10px 0 110px; }
+.form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.gate-card { max-width: 460px; text-align: center; }
+.gate-card h2 { margin: 0 0 10px; color: var(--forest); font-size: 1.25rem; }
+.gate-card .section-sub { margin: 0 auto 22px; }
+.gate-card .field { text-align: left; }
+#otp-input {
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 6px;
+}
+#delete-btn { margin-top: 10px; }
+
+.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+label { font-size: 0.86rem; font-weight: 600; color: var(--forest-700); }
+.req { color: #d84f4f; }
+
+input[type="text"], input[type="tel"], input[type="email"], select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 4px rgba(46, 125, 83, 0.12);
+}
+select:disabled option:disabled { color: #b7c4bd; }
+
+.hint { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
+#president-hint { color: #c4881a; font-weight: 500; }
+.hint.error { color: #c0392b; font-weight: 500; }
+.hint.success { color: var(--leaf-600); font-weight: 500; }
+
+.photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.photo-preview {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  border: 2px dashed var(--mint-deep);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  color: var(--leaf-600);
+  overflow: hidden;
+  flex-shrink: 0;
+  text-align: center;
+}
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-upload-controls { flex: 1; }
+input[type="file"] {
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+.form-actions { margin-top: 30px; text-align: center; }
+.btn-wide { width: 100%; justify-content: center; padding: 14px; font-size: 1rem; }
+.submit-msg { margin-top: 14px; font-size: 0.88rem; font-weight: 600; min-height: 20px; }
+.submit-msg.success { color: var(--leaf-600); }
+.submit-msg.error { color: #c0392b; }
+
+@media (max-width: 640px) {
+  .form-card { padding: 26px 20px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เพิ่มข้อมูล — Alamni EEF Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/register.css" />
+</head>
+<body>
+<div class="bg-field"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="eef-logo.png">Alamni EEF Family</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">หน้าหลัก</a></li>
+      <li class="nav-item-drop">
+        <a href="roster.html" class="nav-link nav-drop-trigger">ทำเนียบรุ่น <span class="chev"></span></a>
+        <div class="dropdown">
+          <a href="batch.html?batch=1">นักศึกษาทุนรุ่น 1</a>
+          <a href="batch.html?batch=2">นักศึกษาทุนรุ่น 2</a>
+          <a href="batch.html?batch=3">นักศึกษาทุนรุ่น 3</a>
+          <a href="batch.html?batch=4">นักศึกษาทุนรุ่น 4</a>
+          <a href="batch.html?batch=5">นักศึกษาทุนรุ่น 5</a>
+          <a href="batch.html?batch=6">นักศึกษาทุนรุ่น 6</a>
+          <a href="batch.html?batch=7">นักศึกษาทุนรุ่น 7</a>
+          <a href="batch.html?batch=8">นักศึกษาทุนรุ่น 8</a>
+        </div>
+      </li>
+      <li><a href="index.html#contact" class="nav-link">ติดต่อเรา</a></li>
+      <li><a href="login.html" class="nav-link">เข้าสู่ระบบ</a></li>
+      <li class="nav-cta"><a href="register.html" class="btn btn-primary active">+ ลงทะเบียน</a></li>
+    </ul>
+    <button class="burger" aria-label="เมนู">☰</button>
+  </div>
+</nav>
+
+<header class="page-hero wrap">
+  <span class="eyebrow reveal" id="page-eyebrow">เพิ่มข้อมูล</span>
+  <h1 class="section-title reveal" id="page-title">ลงทะเบียนเข้าทำเนียบรุ่น</h1>
+  <p class="section-sub reveal" id="page-sub">กรอกข้อมูลของคุณให้ครบถ้วน แล้วชื่อของคุณจะไปปรากฏในทำเนียบรุ่นทันที</p>
+</header>
+
+<section class="wrap form-section">
+  <div id="edit-gate" class="form-card gate-card reveal" hidden>
+    <h2>เข้าสู่ระบบเพื่อแก้ไขข้อมูล</h2>
+    <p class="section-sub">กรอกอีเมลและรหัสผ่านที่ตั้งไว้ตอนลงทะเบียน</p>
+    <div class="field">
+      <label for="gate-email">อีเมล</label>
+      <input type="email" id="gate-email" placeholder="name@email.com" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="gate-password">รหัสผ่าน</label>
+      <input type="password" id="gate-password" placeholder="รหัสผ่านของคุณ" autocomplete="off" />
+    </div>
+    <p class="hint error" id="gate-error" hidden>อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
+    <div class="form-actions">
+      <button type="button" id="gate-submit" class="btn btn-primary btn-wide">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+
+  <div id="otp-gate" class="form-card gate-card reveal" hidden>
+    <h2>ยืนยันอีเมลของคุณ</h2>
+    <p class="section-sub" id="otp-sub">เราส่งรหัส OTP 6 หลักไปที่อีเมลของคุณแล้ว กรุณากรอกเพื่อยืนยันตัวตน</p>
+    <div class="field">
+      <label for="otp-input">รหัส OTP</label>
+      <input type="text" id="otp-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="••••••" autocomplete="off" />
+    </div>
+    <p class="hint error" id="otp-error" hidden>รหัส OTP ไม่ถูกต้อง กรุณาลองใหม่</p>
+    <p class="hint success" id="otp-success" hidden>ส่งรหัส OTP ใหม่แล้ว กรุณาตรวจสอบอีเมล</p>
+    <div class="form-actions">
+      <button type="button" id="otp-submit" class="btn btn-primary btn-wide">ยืนยัน OTP</button>
+      <button type="button" id="otp-resend" class="btn btn-ghost btn-wide">ส่งรหัสใหม่อีกครั้ง</button>
+    </div>
+  </div>
+
+  <form id="register-form" class="form-card reveal" novalidate>
+
+    <div class="field">
+      <label for="batch">นักศึกษาทุนรุ่น <span class="req">*</span></label>
+      <select id="batch" name="batch" required>
+        <option value="" disabled selected>เลือกรุ่น</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="firstName">ชื่อ <span class="req">*</span></label>
+        <input type="text" id="firstName" name="firstName" required placeholder="คำนำหน้า ตามด้วยชื่อจริง" />
+      </div>
+      <div class="field">
+        <label for="lastName">สกุล <span class="req">*</span></label>
+        <input type="text" id="lastName" name="lastName" required placeholder="นามสกุลจริง" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nickname">ชื่อเล่น</label>
+      <input type="text" id="nickname" name="nickname" placeholder="ชื่อเล่น" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="university">มหาวิทยาลัย <span class="req">*</span></label>
+        <input type="text" id="university" name="university" required placeholder="เช่น มหาวิทยาลัยเชียงใหม่" />
+      </div>
+      <div class="field">
+        <label for="major">สาขาที่เรียน</label>
+        <input type="text" id="major" name="major" placeholder="เช่น วิศวกรรมคอมพิวเตอร์" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="position">ตำแหน่งในรุ่น</label>
+      <select id="position" name="position">
+        <option value="">ไม่มีตำแหน่ง / สมาชิกรุ่น</option>
+        <option value="president">ประธานรุ่น</option>
+        <option value="vice">รองประธานรุ่น</option>
+        <option value="secretary">เลขารุ่น</option>
+      </select>
+      <p class="hint" id="president-hint" hidden>รุ่นนี้มีประธานรุ่นแล้ว จึงไม่สามารถเลือกตำแหน่งนี้ซ้ำได้</p>
+    </div>
+
+    <div class="field">
+      <label for="educationStatus">สถานะการศึกษาปัจจุบัน <span class="req">*</span></label>
+      <select id="educationStatus" name="educationStatus" required>
+        <option value="" disabled selected>เลือกสถานะ</option>
+        <option value="studying_bachelor">กำลังศึกษา ป.ตรี</option>
+        <option value="studying_master">กำลังศึกษา ป.โท</option>
+        <option value="studying_doctoral">กำลังศึกษา ป.เอก</option>
+        <option value="graduated">เรียนจบแล้ว</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="phone">เบอร์โทรศัพท์</label>
+        <input type="tel" id="phone" name="phone" placeholder="08x-xxx-xxxx" />
+      </div>
+      <div class="field">
+        <label for="email">อีเมล <span class="req">*</span></label>
+        <input type="email" id="email" name="email" required placeholder="name@email.com" />
+      </div>
+      <div class="field">
+        <label for="facebook">เฟซบุ๊ก</label>
+        <input type="text" id="facebook" name="facebook" placeholder="ชื่อบัญชี Facebook" />
+      </div>
+      <div class="field">
+        <label for="line">ไลน์</label>
+        <input type="text" id="line" name="line" placeholder="Line ID" />
+      </div>
+      <div class="field">
+        <label for="ig">ไอจี</label>
+        <input type="text" id="ig" name="ig" placeholder="@username" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="photo">รูปภาพประจำตัว</label>
+      <div class="photo-upload">
+        <div class="photo-preview" id="photo-preview">เลือกรูป</div>
+        <div class="photo-upload-controls">
+          <input type="file" id="photo" name="photo" accept="image/*" />
+          <p class="hint">แนะนำไฟล์ .jpg / .png ขนาดไม่เกิน 5MB (ระบบจะย่อขนาดให้อัตโนมัติ)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">ตั้งรหัสผ่าน (สำหรับ login และแก้ไข/ลบภายหลัง) <span class="req">*</span></label>
+      <input type="password" id="password" name="password" minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="new-password" />
+      <p class="hint" id="password-hint">จำรหัสนี้ไว้ให้ดี ใช้ login เข้าระบบและแก้ไข/ลบข้อมูลของคุณในภายหลัง</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="submit-btn" class="btn btn-primary btn-wide">บันทึกข้อมูล</button>
+      <button type="button" id="delete-btn" class="btn btn-danger btn-wide" hidden>ลบข้อมูลนี้ออกจากทำเนียบรุ่น</button>
+      <p class="submit-msg" id="submit-msg"></p>
+    </div>
+  </form>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div>
+      <h4>Alamni EEF Family</h4>
+      <p>เว็บทำเนียบรุ่นสำหรับพี่น้องนักศึกษาทุนพระกนิษฐาสัมมาชีพ
+      รุ่น 1–8 จัดทำขึ้นเพื่อเชื่อมโยงและรักษาความสัมพันธ์ของครอบครัวนักศึกษาทุนไว้ในระยะยาว</p>
+    </div>
+    <div>
+      <h4>เมนูลัด</h4>
+      <ul>
+        <li><a class="contact-link" href="roster.html">ทำเนียบรุ่น</a></li>
+        <li><a class="contact-link" href="register.html">ลงทะเบียน</a></li>
+        <li><a class="contact-link" href="index.html">หน้าหลัก</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อผู้จัดทำเว็บไซต์</h4>
+      <p>ผู้พัฒนา: <span class="dev-name">PP</span></p>
+      <div class="footer-icon-row">
+        <a class="footer-icon contact-link" href="dev-alams9@outlook.com">✉ dev-alamni@outlook.com</a>
+        <a class="footer-icon contact-link" href="#">💬 Line ID: @alamnieef</a>
+        <a class="footer-icon contact-link" href="#">📷 IG: alamni.eef</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Alamni EEF Family — ทำเนียบรุ่นนักศึกษาทุน</span>
+    <span>จัดทำขึ้นเพื่อครอบครัวทุนรุ่น 1–8</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
