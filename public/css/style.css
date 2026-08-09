@@ -2,6 +2,7 @@
    ALAMS 9 EEF FAMILY — Design Tokens
    ธีมหลัก: เขียวมิ้นต์ #CBFFD6 + ป่าเข้ม + ทองตรารุ่น
    ========================================================== */
+[hidden] { display: none !important; }
 :root {
   --mint: #cbffd6;
   --mint-soft: #e7ffec;
