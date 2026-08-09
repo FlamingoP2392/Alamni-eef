@@ -5,6 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initReveal();
+  initConsentBanner();
 });
 
 function initNav() {
@@ -150,4 +151,32 @@ function openConfirmModal({
       if (e.key === "Enter") attemptConfirm();
     });
   }
+}
+
+//ความยินยอมเข้าใชเว็บไซต์
+const CONSENT_KEY = "alams9_consent_accepted_v1";
+ 
+function initConsentBanner() {
+  if (localStorage.getItem(CONSENT_KEY) === "true") return;
+ 
+  const banner = document.createElement("div");
+  banner.className = "consent-banner";
+  banner.innerHTML = `
+    <div class="consent-inner">
+      <p class="consent-text">
+        เว็บไซต์นี้เก็บข้อมูลส่วนบุคคลตามที่กรอกในแบบฟอร์มลงทะเบียน (เช่น ชื่อ-สกุล อีเมล
+        เบอร์โทร ช่องทางติดต่อ และรูปภาพ) เพื่อจัดทำทำเนียบรุ่นนักศึกษาทุนเท่านั้น และจะไม่มีการเก็บข้อมูลส่วนบุคคลที่ละเอียดอ่อนใดๆ ข้อมูลของคุณจะถูกเก็บรักษาอย่างปลอดภัยและ<strong>จะไม่ถูกเผยแพร่หรือนำไปใช้ในวัตถุประสงค์อื่นโดยไม่ได้รับอนุญาต</strong>
+        ข้อมูลทั้งหมดถูกจัดเก็บและแสดงผลเพื่อเป็นข้อมูลทะเนียบรุ่นของนักศึกษาทุนพระกนิษฐาสัมมาชีพเท่านั้น
+      </p>
+      <button type="button" class="btn btn-primary-consent consent-accept">รับทราบและยินยอม</button>
+    </div>`;
+  document.body.appendChild(banner);
+ 
+  requestAnimationFrame(() => banner.classList.add("show"));
+ 
+  banner.querySelector(".consent-accept").addEventListener("click", () => {
+    localStorage.setItem(CONSENT_KEY, "true");
+    banner.classList.remove("show");
+    setTimeout(() => banner.remove(), 300);
+  });
 }

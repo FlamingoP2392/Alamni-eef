@@ -155,6 +155,11 @@ router.delete("/:id", async (req, res) => {
       return res.status(403).json({ error: "รหัสผ่านไม่ถูกต้อง" });
     }
     await pool.query(`delete from students where id=$1`, [req.params.id]);
+    // ปลดล็อกชื่อนี้ในรายชื่อผู้มีสิทธิ์ ให้กลับไปลงทะเบียนใหม่ได้อีกครั้ง
+    await pool.query(
+      `update eligible_students set used=false, used_by_student_id=null where used_by_student_id=$1`,
+      [req.params.id]
+    );
     res.json({ ok: true });
   } catch (e) {
     console.error(e);
