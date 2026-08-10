@@ -31,6 +31,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

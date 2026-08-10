@@ -1,6 +1,7 @@
 .form-section { padding: 10px 0 110px; }
 .form-card {
-  max-width: 720px;
+  width: 720px;
+  max-width: 95%;
   margin: 0 auto;
   background: var(--cream);
   border: 1px solid var(--line);
@@ -81,6 +82,6 @@ input[type="file"] {
 .submit-msg.error { color: #c0392b; }
 
 @media (max-width: 640px) {
-  .form-card { padding: 26px 20px; }
+  .form-card { padding: 28px 20px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
 }
