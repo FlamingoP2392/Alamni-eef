@@ -48,7 +48,7 @@ router.post("/start", async (req, res) => {
     );
     if (elig.rows.length === 0) {
       return res.status(403).json({
-        error: "ไม่พบชื่อ-นามสกุลนี้ในรุ่นที่เลือกในรายชื่อผู้มีสิทธิ์ลงทะเบียน กรุณาตรวจสอบรุ่น/ชื่อ-สกุล หรือติดต่อผู้ดูแล website",
+        error: "ไม่พบชื่อ-นามสกุลนี้ในรุ่นที่เลือกในรายชื่อผู้มีสิทธิ์ลงทะเบียน กรุณาตรวจสอบรุ่น/ชื่อ-สกุล หรือติดต่อผู้ดูแลรุ่นของคุณ",
       });
     }
     if (elig.rows.some((r) => r.used)) {
@@ -76,6 +76,7 @@ router.post("/start", async (req, res) => {
     const passwordHash = bcrypt.hashSync(String(d.password), 10);
     const formData = {
       batch: d.batch,
+      title: (d.title || "").trim(),
       firstName: String(d.firstName).trim(),
       lastName: String(d.lastName).trim(),
       nickname: (d.nickname || "").trim(),
@@ -159,11 +160,11 @@ router.post("/verify-otp", async (req, res) => {
 
     await pool.query(
       `insert into students
-       (id,batch,first_name,last_name,nickname,university,major,position,education_status,
+       (id,batch,title,first_name,last_name,nickname,university,major,position,education_status,
         phone,facebook,line,ig,email,photo,password_hash,created_at)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)`,
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
       [
-        studentId, d.batch, d.firstName, d.lastName, d.nickname, d.university, d.major,
+        studentId, d.batch, d.title, d.firstName, d.lastName, d.nickname, d.university, d.major,
         d.position, d.educationStatus, d.phone, d.facebook, d.line, d.ig, d.email, d.photo,
         d.passwordHash, createdAt,
       ]

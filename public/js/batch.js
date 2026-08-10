@@ -85,7 +85,7 @@ function memberCardHTML(m, isPresident) {
       }
     </div>
     ${avatar}
-    <div class="member-name">${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</div>
+    <div class="member-name">${m.title ? escapeHtml(m.title) + " " : ""}${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</div>
     <div class="member-nick">"${escapeHtml(m.nickname || "-")}"</div>
     <div class="member-edu">${escapeHtml(m.university || "ไม่ระบุมหาวิทยาลัย")}${m.major ? " · " + escapeHtml(m.major) : ""}</div>
     <div class="contact-list">

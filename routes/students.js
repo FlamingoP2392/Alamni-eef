@@ -8,6 +8,7 @@ function rowToStudent(r) {
   return {
     id: r.id,
     batch: r.batch,
+    title: r.title || "",
     firstName: r.first_name,
     lastName: r.last_name,
     nickname: r.nickname,
@@ -113,12 +114,13 @@ router.put("/:id", async (req, res) => {
 
     await pool.query(
       `update students set
-        batch=$1, first_name=$2, last_name=$3, nickname=$4, university=$5, major=$6,
-        position=$7, education_status=$8, phone=$9, facebook=$10, line=$11, ig=$12,
-        email=$13, photo=$14, password_hash=$15
-       where id=$16`,
+        batch=$1, title=$2, first_name=$3, last_name=$4, nickname=$5, university=$6, major=$7,
+        position=$8, education_status=$9, phone=$10, facebook=$11, line=$12, ig=$13,
+        email=$14, photo=$15, password_hash=$16
+       where id=$17`,
       [
         d.batch,
+        (d.title || "").trim(),
         String(d.firstName).trim(),
         String(d.lastName).trim(),
         (d.nickname || "").trim(),

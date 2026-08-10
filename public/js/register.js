@@ -199,6 +199,7 @@ async function fillFormForEdit(s) {
   const form = document.getElementById("register-form");
   form.batch.value = s.batch;
   form.batch.dispatchEvent(new Event("change"));
+  form.title.value = s.title || "";
   form.firstName.value = s.firstName || "";
   form.lastName.value = s.lastName || "";
   form.nickname.value = s.nickname || "";
@@ -295,6 +296,7 @@ function bindSubmit() {
 
     const payload = {
       batch: data.batch,
+      title: (data.title || "").trim(),
       firstName: data.firstName.trim(),
       lastName: data.lastName.trim(),
       nickname: (data.nickname || "").trim(),
